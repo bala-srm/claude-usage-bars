@@ -13,7 +13,7 @@ You need a Claude subscription. The figures are those of Claude's last reply on 
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install usage-bars --marketplace bala-srm/claude-usage-bars
+/plugin install bala-usage-bars --marketplace bala-srm/claude-usage-bars
 ```
 
 Answer `y` to add the marketplace, then press Enter to install it for your user.
@@ -21,11 +21,11 @@ Answer `y` to add the marketplace, then press Enter to install it for your user.
 From a shell:
 
 ```
-claude plugin install usage-bars --marketplace bala-srm/claude-usage-bars
+claude plugin install bala-usage-bars --marketplace bala-srm/claude-usage-bars
 ```
 
 In the Claude desktop app: click **+** next to the prompt box, then **Plugins**, then **Add marketplace**, enter `bala-srm/claude-usage-bars`, then click **Add plugin**.
 
 ## Turn it off or on
 
-The bars are on by default. Type `/usage-bars off` to hide them, `/usage-bars on` to show them, or `/usage-bars` to switch. The choice is remembered on that device.
+The bars are on by default. Type `/bala-usage-bars off` to hide them, `/bala-usage-bars on` to show them, or `/bala-usage-bars` to switch. The choice is remembered on that device.

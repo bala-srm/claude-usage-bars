@@ -1,1 +1,1 @@
-{ "name": "usage-bars", "version": "0.1.0", "description": "Two bars by the prompt showing your 5-hour and weekly plan usage", "types": "./types/index.d.ts" }
+{ "name": "bala-usage-bars", "version": "0.2.0", "description": "Two bars by the prompt showing your 5-hour and weekly plan usage", "types": "./types/index.d.ts" }

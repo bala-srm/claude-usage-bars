@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 const BAND = {
-  plugin: 'usage-bars',
+  plugin: 'bala-usage-bars',
   component: 'AbovePrompt',
   props: {
     hasSurvey: false,
@@ -17,7 +17,7 @@ const BAND = {
 const NOW = Date.parse('2026-11-24T10:00:00Z')
 
 function engine(on: any, store: Record<string, unknown>) {
-  on('command.register', () => ({ value: { command: 'usage-bars' } }))
+  on('command.register', () => ({ value: { command: 'bala-usage-bars' } }))
   on('store.get', (_: unknown, e: any) => ({ value: store[e.key] }))
   on('store.set', (_: unknown, e: any) => ((store[e.key] = e.value), { value: undefined }))
   on('clock.now', () => ({ value: NOW }))
@@ -48,7 +48,7 @@ test('draws both bars with used, left and reset time', async ($, on) => {
   }
 })
 
-test('/usage-bars off hides the band and is remembered', async ($, on) => {
+test('/bala-usage-bars off hides the band and is remembered', async ($, on) => {
   const store: Record<string, unknown> = {}
   engine(on, store)
   on('ui.render', ($: any, e: any) => {
@@ -56,7 +56,7 @@ test('/usage-bars off hides the band and is remembered', async ($, on) => {
     return <Text>engine</Text>
   })
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
-  const r = await $.command.run({ command: 'usage-bars', args: 'off' })
+  const r = await $.command.run({ command: 'bala-usage-bars', args: 'off' })
   expect(store.isOff).toBe(true)
 
   const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })

@@ -5,9 +5,9 @@ import type { Limit } from '../types'
 
 
 // The latest figures Claude Code has for your plan's limits (null = not read yet).
-const limits = atom({ plugin: 'usage-bars', key: 'limits' } as const, null)
+const limits = atom({ plugin: 'bala-usage-bars', key: 'limits' } as const, null)
 // Whether you switched the bars off; also saved in $.store so it sticks.
-const isOff = atom({ plugin: 'usage-bars', key: 'isOff' } as const, false)
+const isOff = atom({ plugin: 'bala-usage-bars', key: 'isOff' } as const, false)
 
 const REFRESH_MS = 5 * 60 * 1000
 const BAR_CELLS = 20
@@ -40,7 +40,7 @@ export const register: Register = on => {
 
   on('session.start', async ($, e, next) => {
     await $.command.register({
-      name: 'usage-bars',
+      name: 'bala-usage-bars',
       description: 'Turn the plan usage bars on or off (on / off / blank to toggle)',
     })
     const saved = (await $.store.get('isOff')) === true
@@ -64,7 +64,7 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'usage-bars' }, async ($, e) => {
+  on('command.run', { command: 'bala-usage-bars' }, async ($, e) => {
     const arg = e.args.trim().toLowerCase()
     const wasOff = await read($, isOff)
     const nowOff = arg === 'off' ? true : arg === 'on' ? false : !wasOff
@@ -73,7 +73,7 @@ export const register: Register = on => {
 
     return {
       text: nowOff
-        ? 'Usage bars are off. Type /usage-bars to turn them back on.'
+        ? 'Usage bars are off. Type /bala-usage-bars to turn them back on.'
         : 'Usage bars are on.',
     }
   })

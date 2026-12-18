@@ -2,6 +2,6 @@ export type Limit = { kind: string; percentUsed: number; resetsAt?: string }
 
 declare module 'claude-code' {
   interface PluginState {
-    'usage-bars': { limits: Limit[] | null; isOff: boolean }
+    'bala-usage-bars': { limits: Limit[] | null; isOff: boolean }
   }
 }
