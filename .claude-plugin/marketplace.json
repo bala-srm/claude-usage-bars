@@ -1,0 +1,5 @@
+{
+  "name": "usage-bars-local",
+  "owner": { "name": "bala-srm" },
+  "plugins": [{ "name": "usage-bars", "source": "./" }]
+}
